@@ -17,15 +17,15 @@ Once every house has its mail (and any boss is defeated), the Post Office lights
 
 ## Report Details (for jam submission form)
 - **Title of the game:** ROUNDTRIP
-- **Team name & members:** `[Your Team Name / Solo]` — `[Member Name(s)]`
+- **Team name & members:** `[Your Team Name]` — **SaiAbhishek Nunna** (Member 1), **Sadhari Varshini** (Member 2)
 - **Concept and idea behind the game:** A cheerful top-down postal game where you drift around a circular island village, toss boomerang letters into mailboxes, dodge patrolling dogs, manage your health bar, and loop back to the Post Office before sundown. Days run infinitely with a mini-boss (Big Gus) every 5th day and a full boss (Rival Van V8) every 10th day.
 - **Controls / instructions:**
   - `WASD` / `Arrow Keys`: Ride scooter
   - `Space` / `Left-Click`: Throw boomerang letter
   - `Shift`: Ring bell (short boost + startles dogs)
   - `R`: Restart day | `P` / `Esc`: Pause | `M`: Mute
-- **Link to the game:** `[https://your-username.itch.io/roundtrip]`
-- **Source repo:** `[https://github.com/your-username/roundtrip-jam]`
+- **Link to the game:** https://saiabhisheknunna.itch.io/roundtrip
+- **Source repo:** https://github.com/saiabhisheknunna/roundtrip-jam
 - **Themes used and how they were incorporated:**
   - **Full Circle:** Every neighborhood road is a closed loop returning to the Post Office, your thrown letters boomerang back into your hands, and the endless seasonal run loops back home at the end of every shift.
 - **Software, assets, and resources used:**
@@ -34,6 +34,6 @@ Once every house has its mail (and any boss is defeated), the Post Office lights
   - Vanilla HTML/CSS/JavaScript (no external engines, libraries, fonts, images, or audio files)
   - All art and sound are generated directly in code; no AI-generated assets were used.
 
-## Team Contributions (skip if solo)
-- `[Member 1]`: Gameplay, physics, boomerang logic, boss AI, level generator
-- `[Member 2]`: Art helpers, sound effects, HUD/health bar, playtesting, write-up
+## Team Contributions
+- **SaiAbhishek Nunna:** Gameplay, physics, boomerang logic, boss AI, level generator
+- **Sadhari Varshini:** Art helpers, sound effects, HUD/health bar, playtesting, write-up
