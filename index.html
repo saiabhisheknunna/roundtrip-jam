@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>ROUNDTRIP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game"></canvas>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="tag">
+          <span class="tag-k">DAY</span>
+          <span id="ui-day" class="tag-v">1</span>
+        </div>
+        <div class="tag mail-tag">
+          <span class="tag-k">MAIL</span>
+          <span id="ui-mail" class="tag-v">0/4</span>
+        </div>
+        <div class="tag hp-tag" title="Health">
+          <span class="tag-k">HP</span>
+          <div class="hp-bar"><div id="ui-hp-fill" class="hp-fill"></div></div>
+          <span id="ui-hp-text" class="tag-v">5/5</span>
+        </div>
+        <div id="ui-boss-pill" class="tag boss-tag hidden">
+          <span id="ui-boss-name">BIG GUS</span>
+          <span id="ui-boss-hp">3/3</span>
+        </div>
+        <div id="ui-home-pill" class="tag home-tag hidden">
+          <span>→ POST OFFICE!</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="clock-box">
+          <canvas id="clock-canvas" width="38" height="38"></canvas>
+          <span id="ui-time">60s</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="ui-combo" class="tag combo-tag hidden">x2</div>
+        <div class="tag">
+          <span id="ui-score" class="tag-v">0</span>
+        </div>
+        <button id="btn-mute" class="mini-btn" title="Sound (M)">SND</button>
+        <button id="btn-retry-top" class="mini-btn" title="Restart (R)">↻</button>
+        <button id="btn-pause" class="mini-btn" title="Pause (P)">II</button>
+      </div>
+    </div>
+
+    <!-- Brief bottom tip -->
+    <div id="tip" class="tip hidden">
+      <span id="tip-text">Drive with WASD / Arrows · Toss boomerang mail with Space or Click</span>
+    </div>
+
+    <!-- Title screen -->
+    <div id="scr-title" class="screen">
+      <div class="card">
+        <div class="stamp-badge">PARCEL JAM '27</div>
+        <h1>ROUNDTRIP</h1>
+        <p class="lead">
+          Toss boomerang letters around the island.<br />
+          Deliver every house, then loop back to the Post Office!
+        </p>
+        <div class="btn-row">
+          <button id="btn-start" class="btn red">PLAY</button>
+          <button id="btn-levels" class="btn cream">DAYS</button>
+        </div>
+        <div class="keys">
+          <span><b>WASD / ↑↓←→</b> Ride</span>
+          <span><b>SPACE / Click</b> Throw Letter</span>
+          <span><b>SHIFT</b> Ring Bell / Boost</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day select -->
+    <div id="scr-levels" class="screen hidden">
+      <div class="card">
+        <div class="stamp-badge">SHIFT SELECT</div>
+        <h2>Choose a Day</h2>
+        <div id="day-list" class="day-list"></div>
+        <button id="btn-levels-back" class="btn cream">BACK</button>
+      </div>
+    </div>
+
+    <!-- Pause -->
+    <div id="scr-pause" class="screen hidden">
+      <div class="card small">
+        <h2>Paused</h2>
+        <div class="btn-col">
+          <button id="btn-resume" class="btn red">RESUME</button>
+          <button id="btn-pause-restart" class="btn cream">RESTART DAY</button>
+          <button id="btn-pause-menu" class="btn cream">TITLE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Day Complete -->
+    <div id="scr-clear" class="screen hidden">
+      <div class="card small">
+        <div class="stamp-badge green">SHIFT COMPLETE!</div>
+        <h2 id="clear-name">Morning Lane</h2>
+        <div class="stats-row">
+          <div><small>TIME LEFT</small><strong id="clear-time">24s</strong></div>
+          <div><small>CATCHES</small><strong id="clear-catches">3</strong></div>
+          <div><small>SCORE</small><strong id="clear-score">650</strong></div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-next" class="btn red">NEXT DAY</button>
+          <button id="btn-replay" class="btn cream">REPLAY</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Time Up -->
+    <div id="scr-fail" class="screen hidden">
+      <div class="card small">
+        <div class="stamp-badge dark">SUNDOWN!</div>
+        <h2>Shift Over</h2>
+        <p class="lead small-gap">The post office closed before you looped back.</p>
+        <div class="btn-row">
+          <button id="btn-fail-retry" class="btn red">TRY AGAIN</button>
+          <button id="btn-fail-menu" class="btn cream">TITLE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Victory -->
+    <div id="scr-win" class="screen hidden">
+      <div class="card">
+        <div class="stamp-badge green">HAPPY 2027!</div>
+        <h1>FULL CIRCLE!</h1>
+        <p class="lead">Every last letter delivered before midnight, and right back where you started.</p>
+        <div class="stats-row">
+          <div><small>TOTAL SCORE</small><strong id="win-score">0</strong></div>
+          <div><small>CATCHES</small><strong id="win-catches">0</strong></div>
+          <div><small>DAYS</small><strong>5 / 5</strong></div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-win-again" class="btn red">PLAY AGAIN</button>
+          <button id="btn-win-menu" class="btn cream">TITLE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/sprites.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
